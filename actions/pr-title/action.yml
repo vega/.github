@@ -1,0 +1,9 @@
+name: Validate PR title
+description: Check that the pull request title follows Conventional Commits.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}
+      run: bash "$GITHUB_ACTION_PATH/validate.sh"

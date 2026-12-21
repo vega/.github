@@ -1,0 +1,9 @@
+name: Label PR from title
+description: Apply a release label after a successful PR title workflow.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: bash "$GITHUB_ACTION_PATH/label.sh"
